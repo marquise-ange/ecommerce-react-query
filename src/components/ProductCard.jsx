@@ -9,7 +9,9 @@ function ProductCard({ product }) {
             />
 
             <div className="p-4">
-                <p className="text-sm text-gray-500">{product.category}</p>
+                <p className="text-sm capitalize text-gray-500">
+                    {product.category}
+                </p>
 
                 <h2 className="mt-2 font-semibold text-gray-900">
                     {product.title}

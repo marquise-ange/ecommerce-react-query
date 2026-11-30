@@ -2,7 +2,7 @@
 import ProductsPage from './pages/ProductsPage'
 
 function App() {
-  return <ProductsPage />
+    return <ProductsPage />
 }
 
 export default App
