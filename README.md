@@ -1,19 +1,150 @@
-# React + Vite
+# E-Commerce React Query
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive e-commerce product browsing application built with React, Vite, Tailwind CSS, and TanStack Query. The application allows users to explore products, search, filter by category, add products, and load additional products through infinite scrolling.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Product Browsing:** Display products in a responsive grid.
+- **Infinite Scrolling:** Automatically load more products as users scroll down.
+- **Load More:** Allow users to manually load additional products.
+- **Numbered Pagination:** Demonstrate traditional pagination on a separate page.
+- **Search Products:** Search for products by keyword.
+- **Category Filtering:** Filter products by category.
+- **Add Products:** Add products using a product form.
+- **Loading States:** Display skeleton loaders and loading indicators.
+- **Error Handling:** Handle API errors with retry options.
+- **Offline Detection:** Display network connection status.
+- **Product Reviews:** Display product reviews.
+- **Responsive Design:** Support desktop, tablet, and mobile screens.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- TanStack Query (React Query)
+- Axios
+- React Router DOM
+- React Error Boundary
+- Lucide React
+- DummyJSON API
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Project Structure
 
-## Expanding the ESLint configuration
+```text
+ecommerce-react-query/
+│
+├── src/
+│   ├── api/
+│   │
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── AddProductForm.jsx
+│   │   ├── EmptyState.jsx
+│   │   ├── ErrorState.jsx
+│   │   ├── OfflineBanner.jsx
+│   │   ├── ProductCard.jsx
+│   │   ├── ProductCardSkeleton.jsx
+│   │   ├── ProductDetailsSkeleton.jsx
+│   │   ├── ProductGridSkeleton.jsx
+│   │   ├── ReviewsSection.jsx
+│   │   ├── ReviewsWidget.jsx
+│   │   └── WidgetFallback.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useDelayedFlag.js
+│   │   ├── useInfiniteProducts.js
+│   │   ├── useInView.js
+│   │   ├── useOnlineStatus.js
+│   │   ├── usePageParam.js
+│   │   ├── useProductMutations.js
+│   │   └── UseProducts.js
+│   │
+│   ├── pages/
+│   │   ├── InfiniteScrollPage.jsx
+│   │   ├── LoadMorePage.jsx
+│   │   └── ProductsPage.jsx
+│   │
+│   ├── App.css
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── public/
+├── package.json
+├── package-lock.json
+├── index.html
+├── vite.config.js
+└── README.md
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/marquise-ange/ecommerce-react-query.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd ecommerce-react-query
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## API
+
+This project uses the [DummyJSON API](https://dummyjson.com/) to retrieve product information.
+
+| Endpoint | Purpose |
+|---|---|
+| `/products` | Retrieve products |
+| `/products/category-list` | Retrieve product categories |
+| `/products/category/{category}` | Filter products by category |
+| `/products/search?q={query}` | Search products |
+| `/products/add` | Add a product |
+
+## Product Loading Approaches
+
+The project demonstrates different ways of loading products:
+
+### 1. Numbered Pagination
+Loads products in pages and allows users to navigate between page numbers.
+
+### 2. Load More
+Loads an additional batch of products when the user clicks the Load More button.
+
+### 3. Infinite Scrolling
+Automatically loads additional products when the user reaches the bottom of the page.
+
+## Learning Objectives
+
+- Fetching data using Axios.
+- Managing server state with TanStack Query.
+- Implementing `useQuery` and `useInfiniteQuery`.
+- Implementing pagination and infinite scrolling.
+- Managing loading, error, and empty states.
+- Implementing search and category filtering.
+- Handling asynchronous requests.
+- Creating reusable React components.
+- Building responsive user interfaces.
+
