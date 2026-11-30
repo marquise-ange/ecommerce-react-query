@@ -1,24 +1,68 @@
 
-const BASE_URL = 'https://dummyjson.com'
+import api from './client'
 
-export async function fetchProducts({ limit = 24, skip = 0 } = {}) {
-    const response = await fetch(
-        `${BASE_URL}/products?limit=${limit}&skip=${skip}`
-    )
+export async function fetchProducts({
+    limit = 24,
+    skip = 0,
+    signal,
+} = {}) {
+    const { data } = await api.get('/products', {
+        params: { limit, skip },
+        signal,
+    })
 
-    if (!response.ok) {
-        throw new Error('Failed to fetch products')
-    }
-
-    return response.json()
+    return data
 }
 
-export async function fetchProduct(id) {
-    const response = await fetch(`${BASE_URL}/products/${id}`)
+export async function fetchProduct(id, { signal } = {}) {
+    const { data } = await api.get(`/products/${id}`, {
+        signal,
+    })
 
-    if (!response.ok) {
-        throw new Error('Failed to fetch product')
-    }
+    return data
+}
 
-    return response.json()
+export async function fetchCategories({ signal } = {}) {
+    const { data } = await api.get('/products/category-list', {
+        signal,
+    })
+
+    return data
+}
+
+export async function fetchProductsByCategory(
+    category,
+    { limit = 24, skip = 0, signal } = {}
+) {
+    const { data } = await api.get(
+        `/products/category/${encodeURIComponent(category)}`,
+        {
+            params: { limit, skip },
+            signal,
+        }
+    )
+
+    return data
+}
+
+export async function searchProducts(
+    query,
+    { limit = 24, skip = 0, signal } = {}
+) {
+    const { data } = await api.get('/products/search', {
+        params: { q: query, limit, skip },
+        signal,
+    })
+
+    return data
+}
+
+export async function createProduct(product) {
+    const { data } = await api.post('/products/add', product)
+    return data
+}
+
+export async function deleteProduct(id) {
+    const { data } = await api.delete(`/products/${id}`)
+    return data
 }
