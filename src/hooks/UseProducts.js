@@ -1,19 +1,46 @@
 
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
-import { fetchProducts } from '../api/products'
+import {
+    fetchProducts,
+    fetchProductsByCategory,
+    searchProducts,
+} from '../api/products'
 
-// Centralized query keys
 export const productKeys = {
     all: ['products'],
     lists: () => [...productKeys.all, 'list'],
-    list: (limit, skip) => [...productKeys.lists(), { limit, skip }],
+    list: (limit, skip, category, search) => [
+        ...productKeys.lists(),
+        { limit, skip, category, search },
+    ],
 }
 
-// Custom hook for fetching paginated products
-export function useProducts(limit = 24, skip = 0) {
+export function fetchProductsForQuery({ limit, skip, category, search }) {
+    if (search.trim()) {
+        return searchProducts(search, { limit, skip })
+    }
+
+    if (category) {
+        return fetchProductsByCategory(category, { limit, skip })
+    }
+
+    return fetchProducts({ limit, skip })
+}
+
+export function useProducts(
+    limit = 24,
+    skip = 0,
+    category = '',
+    search = ''
+) {
     return useQuery({
-        queryKey: productKeys.list(limit, skip),
-        queryFn: () => fetchProducts({ limit, skip }),
+        queryKey: productKeys.list(limit, skip, category, search),
+        queryFn: () => fetchProductsForQuery({
+            limit,
+            skip,
+            category,
+            search,
+        }),
         placeholderData: keepPreviousData,
     })
 }
