@@ -1,5 +1,6 @@
 
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
+
 import {
     fetchProducts,
     fetchProductsByCategory,
@@ -8,23 +9,52 @@ import {
 
 export const productKeys = {
     all: ['products'],
+
     lists: () => [...productKeys.all, 'list'],
-    list: (limit, skip, category, search) => [
+
+    list: (limit, skip, category = '', search = '') => [
         ...productKeys.lists(),
-        { limit, skip, category, search },
+        {
+            limit,
+            skip,
+            category,
+            search,
+        },
     ],
+
+    details: () => [...productKeys.all, 'detail'],
+
+    detail: (id) => [...productKeys.details(), id],
 }
 
-export function fetchProductsForQuery({ limit, skip, category, search }) {
+export async function fetchProductsForQuery({
+    limit,
+    skip,
+    category = '',
+    search = '',
+    signal,
+}) {
     if (search.trim()) {
-        return searchProducts(search, { limit, skip })
+        return searchProducts(search, {
+            limit,
+            skip,
+            signal,
+        })
     }
 
     if (category) {
-        return fetchProductsByCategory(category, { limit, skip })
+        return fetchProductsByCategory(category, {
+            limit,
+            skip,
+            signal,
+        })
     }
 
-    return fetchProducts({ limit, skip })
+    return fetchProducts({
+        limit,
+        skip,
+        signal,
+    })
 }
 
 export function useProducts(
@@ -34,13 +64,22 @@ export function useProducts(
     search = ''
 ) {
     return useQuery({
-        queryKey: productKeys.list(limit, skip, category, search),
-        queryFn: () => fetchProductsForQuery({
+        queryKey: productKeys.list(
             limit,
             skip,
             category,
-            search,
-        }),
+            search
+        ),
+
+        queryFn: ({ signal }) =>
+            fetchProductsForQuery({
+                limit,
+                skip,
+                category,
+                search,
+                signal,
+            }),
+
         placeholderData: keepPreviousData,
     })
 }

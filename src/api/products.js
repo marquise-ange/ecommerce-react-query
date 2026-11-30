@@ -1,31 +1,45 @@
 
 import api from './client'
 
-export async function fetchProducts({ limit = 24, skip = 0 } = {}) {
+export async function fetchProducts({
+    limit = 24,
+    skip = 0,
+    signal,
+} = {}) {
     const { data } = await api.get('/products', {
         params: { limit, skip },
+        signal,
     })
 
     return data
 }
 
-export async function fetchProduct(id) {
-    const { data } = await api.get(`/products/${id}`)
+export async function fetchProduct(id, { signal } = {}) {
+    const { data } = await api.get(`/products/${id}`, {
+        signal,
+    })
+
     return data
 }
 
-export async function fetchCategories() {
-    const { data } = await api.get('/products/category-list')
+export async function fetchCategories({ signal } = {}) {
+    const { data } = await api.get('/products/category-list', {
+        signal,
+    })
+
     return data
 }
 
 export async function fetchProductsByCategory(
     category,
-    { limit = 24, skip = 0 } = {}
+    { limit = 24, skip = 0, signal } = {}
 ) {
     const { data } = await api.get(
         `/products/category/${encodeURIComponent(category)}`,
-        { params: { limit, skip } }
+        {
+            params: { limit, skip },
+            signal,
+        }
     )
 
     return data
@@ -33,10 +47,11 @@ export async function fetchProductsByCategory(
 
 export async function searchProducts(
     query,
-    { limit = 24, skip = 0 } = {}
+    { limit = 24, skip = 0, signal } = {}
 ) {
     const { data } = await api.get('/products/search', {
         params: { q: query, limit, skip },
+        signal,
     })
 
     return data
